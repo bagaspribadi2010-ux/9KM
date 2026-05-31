@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpisahan Kelas 9K - 9 Kindness</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    color:#fff;
+    text-align:center;
+}
+
+header{
+    padding:60px 20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    margin:20px 0;
+    border-radius:15px;
+    backdrop-filter: blur(8px);
+}
+
+h2{
+    color:#ffe082;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+footer{
+    padding:20px;
+    margin-top:30px;
+    background:rgba(0,0,0,0.2);
+}
+
+/* ❤️ LOVE EFFECT */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120px); opacity: 0; }
+}
+
+.foto-love {
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Perpisahan Kelas 9K</h1>
+    <p><b>9 Kindness</b></p>
+    <p>Kenangan yang akan selalu tersimpan dalam hati.</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>✨ Tentang 9 Kindness ✨</h2>
+        <p>
+            9K (9 Kindness) adalah keluarga penuh kenangan indah.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>📸 Memori Kelas</h2>
+        <div class="gallery">
+            <img src="https://files.catbox.moe/qzvt62.jpeg" class="foto-love">
+            <img src="https://files.catbox.moe/hd75ec.jpeg" class="foto-love">
+            <img src="https://files.catbox.moe/hd75ec.jpeg" class="foto-love">
+            <img src="https://files.catbox.moe/hd75ec.jpeg" class="foto-love">
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🎥 Video Kenangan</h2>
+
+        <video id="videoKenangan" width="80%" controls>
+            <source src="https://files.catbox.moe/l6bzhb.mp4" type="video/mp4">
+        </video>
+
+        <br><br>
+
+        <button onclick="putarVideo()">▶ Putar</button>
+        <button onclick="pauseVideo()">⏸ Pause</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 9 Kindness - 9K Memories</p>
+</footer>
+
+<script>
+function putarVideo() {
+    document.getElementById("videoKenangan").play();
+}
+
+function pauseVideo() {
+    document.getElementById("videoKenangan").pause();
+}
+
+document.querySelectorAll(".foto-love").forEach(img => {
+    img.addEventListener("click", function(e){
+
+        let rect = e.target.getBoundingClientRect();
+
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+
+        heart.style.left = (rect.left + rect.width / 2) + "px";
+        heart.style.top = (rect.top + window.scrollY) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+
+    });
+});
+</script>
+
+</body>
+</html>
